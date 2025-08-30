@@ -1,0 +1,13 @@
+Metric,Value,Details
+Initial Accuracy,1.0000,
+Initial Precision,1.0000,
+Initial Recall,1.0000,
+Initial F1 Score,1.0000,
+Cross-Validation F1 Scores,"[0.22939068100358426, 0.9742574257425742, 0.9686274509803923, 0.9742574257425743, 0.9760956175298804]",Individual fold scores
+Average CV F1 Score,0.8245,
+Tuned Accuracy,0.9231,
+Tuned Precision,0.9518,
+Tuned Recall,0.8893,
+Tuned F1 Score,0.9195,
+Best Parameters,"{'learning_rate': 0.3, 'max_depth': 5, 'n_estimators': 200}",
+Prediction Time (Single Sample),0.0121,Seconds

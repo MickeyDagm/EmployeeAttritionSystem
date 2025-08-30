@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Prediction Result</h1>
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% else %}
+            <p><strong>Attrition Risk:</strong> {{ prediction }}</p>
+            <p><strong>Probability of Leaving:</strong> {{ "%.2f" | format(probability) }}%</p>
+            <h2>Top 5 Factors Influencing Prediction</h2>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Importance</th>
+                </tr>
+                {% for item in feature_importance %}
+                    <tr>
+                        <td>{{ item.Feature }}</td>
+                        <td>{{ "%.4f" | format(item.Importance) }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+        <a href="/"><button class="btn">Back to Input Form</button></a>
+    </div>
+</body>
+</html>
