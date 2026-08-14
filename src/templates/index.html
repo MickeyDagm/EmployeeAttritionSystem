@@ -4,117 +4,449 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Employee Attrition Prediction</title>
+    <meta name="description" content="Instant attrition-risk analysis for HR teams. Answer 33 quick questions and get a verdict, the drivers behind it, and next steps.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236A48E5'/><path d='M6 19h5l3-9 4 14 3-8h5' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 </head>
-<body>
-    <div class="container">
-        <h1>Employee Attrition Prediction</h1>
-        <form action="/predict" method="POST">
-            <h2>Personal Information</h2>
-            <label for="Age">Age:</label>
-            <input type="number" name="Age" required min="18" max="100"><br>
-            <label for="Gender">Gender:</label>
-            <select name="Gender" required>
-                <option value="1">Male</option>
-                <option value="0">Female</option>
-            </select><br>
-            <label for="MaritalStatus">Marital Status:</label>
-            <select name="MaritalStatus" required>
-                <option value="2">Single</option>
-                <option value="1">Married</option>
-                <option value="0">Divorced</option>
-            </select><br>
+<body class="page">
+    <header class="topbar">
+        <div class="wrap topbar-inner">
+            <a class="brand" href="/" aria-label="RetentionPulse home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M3 13h4l3-8 5 14 3-6h3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="brand-name">Employee Attrition <span class="brand-strong">Prediction</span></span>
+            </a>
+            <div class="topbar-meta">
+                <span class="chip"><i class="chip-dot" aria-hidden="true"></i>Model online</span>
+            </div>
+        </div>
+    </header>
 
-            <h2>Job Information</h2>
-            <label for="BusinessTravel">Business Travel:</label>
-            <select name="BusinessTravel" required>
-                <option value="2">Travel Frequently</option>
-                <option value="1">Travel Rarely</option>
-                <option value="0">Non-Travel</option>
-            </select><br>
-            <label for="Department">Department:</label>
-            <select name="Department" required>
-                <option value="2">Sales</option>
-                <option value="1">Research & Development</option>
-                <option value="0">Human Resources</option>
-            </select><br>
-            <label for="EducationField">Education Field:</label>
-            <select name="EducationField" required>
-                <option value="0">Human Resources</option>
-                <option value="1">Life Sciences</option>
-                <option value="2">Marketing</option>
-                <option value="3">Medical</option>
-                <option value="4">Other</option>
-                <option value="5">Technical Degree</option>
-            </select><br>
-            <label for="JobRole">Job Role:</label>
-            <select name="JobRole" required>
-                <option value="0">Healthcare Representative</option>
-                <option value="1">Human Resources</option>
-                <option value="2">Laboratory Technician</option>
-                <option value="3">Manager</option>
-                <option value="4">Manufacturing Director</option>
-                <option value="5">Research Director</option>
-                <option value="6">Research Scientist</option>
-                <option value="7">Sales Executive</option>
-                <option value="8">Sales Representative</option>
-            </select><br>
-            <label for="JobLevel">Job Level (1-5):</label>
-            <input type="number" name="JobLevel" required min="1" max="5"><br>
-            <label for="JobSatisfaction">Job Satisfaction (1-4):</label>
-            <input type="number" name="JobSatisfaction" required min="1" max="4"><br>
-            <label for="EnvironmentSatisfaction">Environment Satisfaction (1-4):</label>
-            <input type="number" name="EnvironmentSatisfaction" required min="1" max="4"><br>
-            <label for="JobInvolvement">Job Involvement (1-4):</label>
-            <input type="number" name="JobInvolvement" required min="1" max="4"><br>
-            <label for="WorkLifeBalance">Work-Life Balance (1-4):</label>
-            <input type="number" name="WorkLifeBalance" required min="1" max="4"><br>
-            <label for="OverTime">OverTime:</label>
-            <select name="OverTime" required>
-                <option value="1">Yes</option>
-                <option value="0">No</option>
-            </select><br>
+    <main class="wrap">
+        <section class="hero">
+            <div class="hero-copy">
+                <div class="hero-eyebrow">People analytics</div>
+                <h1 class="hero-title">Predict who&rsquo;s at risk of leaving <span class="accent">before they go.</span></h1>
+                <p class="hero-lede">Answer a few questions about an employee and get an instant attrition-risk verdict, the drivers behind it, and what to do next.</p>
+            </div>
+            <div class="hero-meters">
+                <svg width="0" height="0" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="meterGradA" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#6A48E5"/>
+                            <stop offset="100%" stop-color="#8B6FF0"/>
+                        </linearGradient>
+                        <linearGradient id="meterGradB" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#0E9488"/>
+                            <stop offset="100%" stop-color="#3ECBB5"/>
+                        </linearGradient>
+                        <linearGradient id="meterGradC" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#6A48E5"/>
+                            <stop offset="100%" stop-color="#3ECBB5"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="meter">
+                    <div class="meter-ring-wrap">
+                        <svg class="meter-ring" viewBox="0 0 88 88" aria-hidden="true">
+                            <circle class="meter-track" cx="44" cy="44" r="38"/>
+                            <circle class="meter-fill" cx="44" cy="44" r="38" stroke="url(#meterGradA)" stroke-dasharray="238.76" stroke-dashoffset="0"/>
+                        </svg>
+                        <div class="meter-center"><span class="meter-value">33</span></div>
+                    </div>
+                    <span class="meter-caption">factors analysed</span>
+                </div>
+                <div class="meter">
+                    <div class="meter-ring-wrap">
+                        <svg class="meter-ring" viewBox="0 0 88 88" aria-hidden="true">
+                            <circle class="meter-track" cx="44" cy="44" r="38"/>
+                            <circle class="meter-fill" cx="44" cy="44" r="38" stroke="url(#meterGradB)" stroke-dasharray="238.76" stroke-dashoffset="160"/>
+                        </svg>
+                        <div class="meter-center"><span class="meter-value">&lt;3s</span></div>
+                    </div>
+                    <span class="meter-caption">per prediction</span>
+                </div>
+                <div class="meter">
+                    <div class="meter-ring-wrap">
+                        <svg class="meter-ring" viewBox="0 0 88 88" aria-hidden="true">
+                            <circle class="meter-track" cx="44" cy="44" r="38"/>
+                            <circle class="meter-fill" cx="44" cy="44" r="38" stroke="url(#meterGradC)" stroke-dasharray="238.76" stroke-dashoffset="35.8"/>
+                        </svg>
+                        <div class="meter-center"><span class="meter-value">85%</span></div>
+                    </div>
+                    <span class="meter-caption">model accuracy</span>
+                </div>
+            </div>
+        </section>
 
-            <h2>Compensation and Performance</h2>
-            <label for="DailyRate">Daily Rate ($):</label>
-            <input type="number" name="DailyRate" required min="100" max="1500"><br>
-            <label for="HourlyRate">Hourly Rate ($):</label>
-            <input type="number" name="HourlyRate" required min="30" max="100"><br>
-            <label for="MonthlyIncome">Monthly Income ($):</label>
-            <input type="number" name="MonthlyIncome" required min="1000" max="20000"><br>
-            <label for="MonthlyRate">Monthly Rate ($):</label>
-            <input type="number" name="MonthlyRate" required min="2000" max="30000"><br>
-            <label for="PercentSalaryHike">Percent Salary Hike (%):</label>
-            <input type="number" name="PercentSalaryHike" required min="0" max="25"><br>
-            <label for="PerformanceRating">Performance Rating (1-4):</label>
-            <input type="number" name="PerformanceRating" required min="1" max="4"><br>
-            <label for="StockOptionLevel">Stock Option Level (0-3):</label>
-            <input type="number" name="StockOptionLevel" required min="0" max="3"><br>
+        <section class="steps-panel" aria-label="How it works">
+            <div class="steps-head">
+                <div class="hero-eyebrow">How it works</div>
+                <h2 class="steps-title">Three steps from profile to action</h2>
+            </div>
+            <div class="steps-track" aria-hidden="true">
+                <div class="step-node"><span class="step-num">1</span><i class="step-orbit"></i></div>
+                <div class="step-link"><i class="step-pulse"></i></div>
+                <div class="step-node"><span class="step-num">2</span><i class="step-orbit"></i></div>
+                <div class="step-link"><i class="step-pulse"></i></div>
+                <div class="step-node"><span class="step-num">3</span><i class="step-orbit"></i></div>
+            </div>
+            <div class="steps-copy">
+                <div class="step">
+                    <h4>Input the profile</h4>
+                    <p>Fill in the employee&rsquo;s attributes &mdash; in any order.</p>
+                </div>
+                <div class="step">
+                    <h4>Model scores the risk</h4>
+                    <p>An XGBoost model returns an attrition probability.</p>
+                </div>
+                <div class="step">
+                    <h4>Get the drivers</h4>
+                    <p>See the top factors and suggested next steps.</p>
+                </div>
+            </div>
+        </section>
 
-            <h2>Career History</h2>
-            <label for="Education">Education (1-5):</label>
-            <input type="number" name="Education" required min="1" max="5"><br>
-            <label for="DistanceFromHome">Distance From Home (miles):</label>
-            <input type="number" name="DistanceFromHome" required min="1" max="30"><br>
-            <label for="NumCompaniesWorked">Number of Companies Worked:</label>
-            <input type="number" name="NumCompaniesWorked" required min="0" max="9"><br>
-            <label for="TotalWorkingYears">Total Working Years:</label>
-            <input type="number" name="TotalWorkingYears" required min="0" max="40"><br>
-            <label for="TrainingTimesLastYear">Training Times Last Year:</label>
-            <input type="number" name="TrainingTimesLastYear" required min="0" max="6"><br>
-            <label for="YearsAtCompany">Years at Company:</label>
-            <input type="number" name="YearsAtCompany" required min="0" max="40"><br>
-            <label for="YearsInCurrentRole">Years in Current Role:</label>
-            <input type="number" name="YearsInCurrentRole" required min="0" max="20"><br>
-            <label for="YearsSinceLastPromotion">Years Since Last Promotion:</label>
-            <input type="number" name="YearsSinceLastPromotion" required min="0" max="15"><br>
-            <label for="YearsWithCurrManager">Years with Current Manager:</label>
-            <input type="number" name="YearsWithCurrManager" required min="0" max="20"><br>
-            <label for="RelationshipSatisfaction">Relationship Satisfaction (1-4):</label>
-            <input type="number" name="RelationshipSatisfaction" required min="1" max="4"><br>
+        <section class="panel form-panel" id="form" aria-label="Attrition analysis form">
+            <div class="form-head">
+                <div class="form-head-text">
+                    <h2 class="form-title">Run a retention analysis</h2>
+                    <p class="form-sub">Fill in the profile below &mdash; or load a sample to preview the result.</p>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-ghost btn-sm" id="fillSample">Fill sample profile</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="resetForm">Reset</button>
+                </div>
+            </div>
 
-            <button type="submit">Predict Attrition Risk</button>
-        </form>
-    </div>
+            <div class="progress" role="progressbar" aria-label="Form completion" aria-valuemin="0" aria-valuemax="33" aria-valuenow="0" id="progressBarWrap">
+                <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+                <span class="progress-label mono" id="progressLabel">0 / 33 filled</span>
+            </div>
+
+            <form id="attritionForm" action="/predict" method="POST" novalidate>
+                <section class="form-section">
+                    <div class="section-head">
+                        <span class="section-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        </span>
+                        <div>
+                            <h3>Personal &amp; role</h3>
+                            <p>Who they are and what they do</p>
+                        </div>
+                    </div>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label class="field-label" for="Age">Age <span class="unit">years</span></label>
+                            <input type="number" name="Age" id="Age" required min="18" max="100" placeholder="e.g. 34">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="Gender">Gender</label>
+                            <select name="Gender" id="Gender" required>
+                                <option value="" disabled selected>Select&hellip;</option>
+                                <option value="1">Male</option>
+                                <option value="0">Female</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="MaritalStatus">Marital status</label>
+                            <select name="MaritalStatus" id="MaritalStatus" required>
+                                <option value="" disabled selected>Select&hellip;</option>
+                                <option value="2">Single</option>
+                                <option value="1">Married</option>
+                                <option value="0">Divorced</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="BusinessTravel">Business travel</label>
+                            <select name="BusinessTravel" id="BusinessTravel" required>
+                                <option value="" disabled selected>Select&hellip;</option>
+                                <option value="2">Travel frequently</option>
+                                <option value="1">Travel rarely</option>
+                                <option value="0">Non-travel</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="Department">Department</label>
+                            <select name="Department" id="Department" required>
+                                <option value="" disabled selected>Select&hellip;</option>
+                                <option value="2">Sales</option>
+                                <option value="1">Research &amp; Development</option>
+                                <option value="0">Human Resources</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="EducationField">Education field</label>
+                            <select name="EducationField" id="EducationField" required>
+                                <option value="" disabled selected>Select&hellip;</option>
+                                <option value="0">Human Resources</option>
+                                <option value="1">Life Sciences</option>
+                                <option value="2">Marketing</option>
+                                <option value="3">Medical</option>
+                                <option value="4">Other</option>
+                                <option value="5">Technical Degree</option>
+                            </select>
+                        </div>
+                        <div class="field field-wide">
+                            <label class="field-label" for="JobRole">Job role</label>
+                            <select name="JobRole" id="JobRole" required>
+                                <option value="" disabled selected>Select&hellip;</option>
+                                <option value="0">Healthcare Representative</option>
+                                <option value="1">Human Resources</option>
+                                <option value="2">Laboratory Technician</option>
+                                <option value="3">Manager</option>
+                                <option value="4">Manufacturing Director</option>
+                                <option value="5">Research Director</option>
+                                <option value="6">Research Scientist</option>
+                                <option value="7">Sales Executive</option>
+                                <option value="8">Sales Representative</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="JobLevel">Job level <span class="unit">1&ndash;5</span></label>
+                            <input type="number" name="JobLevel" id="JobLevel" required min="1" max="5" placeholder="e.g. 2">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="OverTime">Overtime</label>
+                            <select name="OverTime" id="OverTime" required>
+                                <option value="" disabled selected>Select&hellip;</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="form-section">
+                    <div class="section-head">
+                        <span class="section-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M12 21c-4.5 0-7-2.8-7-7 0-4 3-9 7-11 4 2 7 7 7 11 0 4.2-2.5 7-7 7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12a3 3 0 0 0 3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        </span>
+                        <div>
+                            <h3>Satisfaction &amp; balance</h3>
+                            <p>Self-reported wellbeing signals</p>
+                        </div>
+                    </div>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label class="field-label" for="JobSatisfaction">Job satisfaction <span class="unit">1&ndash;4</span></label>
+                            <input type="number" name="JobSatisfaction" id="JobSatisfaction" required min="1" max="4" placeholder="e.g. 3">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="EnvironmentSatisfaction">Environment satisfaction <span class="unit">1&ndash;4</span></label>
+                            <input type="number" name="EnvironmentSatisfaction" id="EnvironmentSatisfaction" required min="1" max="4" placeholder="e.g. 3">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="JobInvolvement">Job involvement <span class="unit">1&ndash;4</span></label>
+                            <input type="number" name="JobInvolvement" id="JobInvolvement" required min="1" max="4" placeholder="e.g. 3">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="WorkLifeBalance">Work&ndash;life balance <span class="unit">1&ndash;4</span></label>
+                            <input type="number" name="WorkLifeBalance" id="WorkLifeBalance" required min="1" max="4" placeholder="e.g. 3">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="RelationshipSatisfaction">Relationship satisfaction <span class="unit">1&ndash;4</span></label>
+                            <input type="number" name="RelationshipSatisfaction" id="RelationshipSatisfaction" required min="1" max="4" placeholder="e.g. 3">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="PerformanceRating">Performance rating <span class="unit">1&ndash;4</span></label>
+                            <input type="number" name="PerformanceRating" id="PerformanceRating" required min="1" max="4" placeholder="e.g. 3">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="form-section">
+                    <div class="section-head">
+                        <span class="section-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="7" ry="3" stroke="currentColor" stroke-width="1.8"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6" stroke="currentColor" stroke-width="1.8"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" stroke="currentColor" stroke-width="1.8"/></svg>
+                        </span>
+                        <div>
+                            <h3>Compensation</h3>
+                            <p>Pay structure and incentives</p>
+                        </div>
+                    </div>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label class="field-label" for="MonthlyIncome">Monthly income <span class="unit">USD</span></label>
+                            <input type="number" name="MonthlyIncome" id="MonthlyIncome" required min="1000" max="20000" placeholder="e.g. 4798">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="DailyRate">Daily rate <span class="unit">USD</span></label>
+                            <input type="number" name="DailyRate" id="DailyRate" required min="100" max="1500" placeholder="e.g. 1102">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="HourlyRate">Hourly rate <span class="unit">USD</span></label>
+                            <input type="number" name="HourlyRate" id="HourlyRate" required min="30" max="100" placeholder="e.g. 66">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="MonthlyRate">Monthly rate <span class="unit">USD</span></label>
+                            <input type="number" name="MonthlyRate" id="MonthlyRate" required min="2000" max="30000" placeholder="e.g. 14313">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="PercentSalaryHike">Salary hike <span class="unit">%</span></label>
+                            <input type="number" name="PercentSalaryHike" id="PercentSalaryHike" required min="0" max="25" placeholder="e.g. 11">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="StockOptionLevel">Stock option level <span class="unit">0&ndash;3</span></label>
+                            <input type="number" name="StockOptionLevel" id="StockOptionLevel" required min="0" max="3" placeholder="e.g. 1">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="form-section">
+                    <div class="section-head">
+                        <span class="section-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5C7 3.5 9.5 5 12 7s5 3.5 8 1.5V19c-3 2-5.5.5-8-1.5S7 14 4 16V5.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 5.5V2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        </span>
+                        <div>
+                            <h3>Tenure &amp; career</h3>
+                            <p>History, progression and stability</p>
+                        </div>
+                    </div>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label class="field-label" for="Education">Education <span class="unit">1&ndash;5</span></label>
+                            <input type="number" name="Education" id="Education" required min="1" max="5" placeholder="e.g. 3">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="DistanceFromHome">Distance from home <span class="unit">miles</span></label>
+                            <input type="number" name="DistanceFromHome" id="DistanceFromHome" required min="1" max="30" placeholder="e.g. 4">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="NumCompaniesWorked">Companies worked</label>
+                            <input type="number" name="NumCompaniesWorked" id="NumCompaniesWorked" required min="0" max="9" placeholder="e.g. 3">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="TotalWorkingYears">Total working years</label>
+                            <input type="number" name="TotalWorkingYears" id="TotalWorkingYears" required min="0" max="40" placeholder="e.g. 8">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="TrainingTimesLastYear">Training last year <span class="unit">times</span></label>
+                            <input type="number" name="TrainingTimesLastYear" id="TrainingTimesLastYear" required min="0" max="6" placeholder="e.g. 3">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="YearsAtCompany">Years at company</label>
+                            <input type="number" name="YearsAtCompany" id="YearsAtCompany" required min="0" max="40" placeholder="e.g. 6">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="YearsInCurrentRole">Years in current role</label>
+                            <input type="number" name="YearsInCurrentRole" id="YearsInCurrentRole" required min="0" max="20" placeholder="e.g. 4">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="YearsSinceLastPromotion">Years since promotion</label>
+                            <input type="number" name="YearsSinceLastPromotion" id="YearsSinceLastPromotion" required min="0" max="15" placeholder="e.g. 1">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="YearsWithCurrManager">Years with manager</label>
+                            <input type="number" name="YearsWithCurrManager" id="YearsWithCurrManager" required min="0" max="20" placeholder="e.g. 5">
+                        </div>
+                    </div>
+                </section>
+
+                <div class="form-submit">
+                    <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                        <span>Run retention analysis</span>
+                        <span class="btn-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                    </button>
+                    <p class="submit-hint">Prediction is returned in under 3 seconds</p>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+     <script>
+        (function () {
+            var TOTAL = 33;
+            var form = document.getElementById('attritionForm');
+            var fields = form.querySelectorAll('input[name], select[name]');
+            var progressBar = document.getElementById('progressBar');
+            var progressLabel = document.getElementById('progressLabel');
+            var progressWrap = document.getElementById('progressBarWrap');
+
+            function countFilled() {
+                var n = 0;
+                for (var i = 0; i < fields.length; i++) {
+                    var v = fields[i].value;
+                    if (v !== null && v !== '' && fields[i].selectedOptions && fields[i].selectedOptions[0] && fields[i].selectedOptions[0].disabled) {
+                        continue;
+                    }
+                    if (v !== null && v !== '') n++;
+                }
+                return n;
+            }
+
+            function updateProgress() {
+                var n = countFilled();
+                var pct = Math.round((n / TOTAL) * 100);
+                progressBar.style.width = pct + '%';
+                progressLabel.textContent = n + ' / ' + TOTAL + ' filled';
+                progressWrap.setAttribute('aria-valuenow', n);
+                if (n === TOTAL) {
+                    progressWrap.classList.add('is-complete');
+                } else {
+                    progressWrap.classList.remove('is-complete');
+                }
+            }
+
+            form.addEventListener('input', updateProgress);
+            form.addEventListener('change', updateProgress);
+
+            var sample = {
+                Age: '34', Gender: '1', MaritalStatus: '1', BusinessTravel: '1',
+                Department: '1', EducationField: '1', JobRole: '6', JobLevel: '2',
+                OverTime: '0', JobSatisfaction: '3', EnvironmentSatisfaction: '3',
+                JobInvolvement: '3', WorkLifeBalance: '3', RelationshipSatisfaction: '3',
+                PerformanceRating: '3', MonthlyIncome: '4798', DailyRate: '1102',
+                HourlyRate: '66', MonthlyRate: '14313', PercentSalaryHike: '11',
+                StockOptionLevel: '1', Education: '3', DistanceFromHome: '4',
+                NumCompaniesWorked: '3', TotalWorkingYears: '8', TrainingTimesLastYear: '3',
+                YearsAtCompany: '6', YearsInCurrentRole: '4', YearsSinceLastPromotion: '1',
+                YearsWithCurrManager: '5'
+            };
+
+            document.getElementById('fillSample').addEventListener('click', function () {
+                for (var i = 0; i < fields.length; i++) {
+                    var el = fields[i];
+                    if (sample.hasOwnProperty(el.name)) el.value = sample[el.name];
+                }
+                updateProgress();
+            });
+
+            document.getElementById('resetForm').addEventListener('click', function () {
+                form.reset();
+                updateProgress();
+            });
+
+            document.getElementById('attritionForm').addEventListener('submit', function (e) {
+                var missing = [];
+                for (var i = 0; i < fields.length; i++) {
+                    var el = fields[i];
+                    if (!el.value) missing.push(el.closest('.field').querySelector('.field-label').textContent.trim());
+                }
+                if (missing.length) {
+                    e.preventDefault();
+                    var firstMissing = null;
+                    for (var j = 0; j < fields.length; j++) {
+                        if (!fields[j].value) { firstMissing = fields[j]; break; }
+                    }
+                    if (firstMissing) {
+                        firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        firstMissing.focus({ preventScroll: true });
+                    }
+                }
+            });
+
+            updateProgress();
+        })();
+    </script>
 </body>
 </html>

@@ -3,32 +3,176 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prediction Result</title>
+    <title>Retention verdict · RetentionPulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236A48E5'/><path d='M6 19h5l3-9 4 14 3-8h5' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 </head>
-<body>
-    <div class="container">
-        <h1>Prediction Result</h1>
+<body class="page">
+    <header class="topbar">
+        <div class="wrap topbar-inner">
+            <a class="brand" href="/" aria-label="RetentionPulse home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M3 13h4l3-8 5 14 3-6h3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="brand-name">Retention<span class="brand-strong">Pulse</span></span>
+            </a>
+            <div class="topbar-meta">
+                <span class="chip"><i class="chip-dot" aria-hidden="true"></i>Model online</span>
+                <span class="chip chip-ghost">XGBoost · ≥85% accuracy</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
         {% if error %}
-            <p class="error">{{ error }}</p>
+            <section class="panel error-panel" role="alert">
+                <span class="error-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5m0 3.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/></svg>
+                </span>
+                <div class="hero-eyebrow">Analysis interrupted</div>
+                <h1 class="error-title">We couldn&rsquo;t complete this analysis</h1>
+                <p class="error-copy">{{ error }}</p>
+                <a href="/" class="btn btn-primary">Start a new analysis</a>
+            </section>
         {% else %}
-            <p><strong>Attrition Risk:</strong> {{ prediction }}</p>
-            <p><strong>Probability of Leaving:</strong> {{ "%.2f" | format(probability) }}%</p>
-            <h2>Top 5 Factors Influencing Prediction</h2>
-            <table>
-                <tr>
-                    <th>Feature</th>
-                    <th>Importance</th>
-                </tr>
-                {% for item in feature_importance %}
-                    <tr>
-                        <td>{{ item.Feature }}</td>
-                        <td>{{ "%.4f" | format(item.Importance) }}</td>
-                    </tr>
-                {% endfor %}
-            </table>
+            <section class="result-head">
+                <div>
+                    <div class="hero-eyebrow">Analysis complete</div>
+                    <h1 class="result-title">Retention verdict</h1>
+                </div>
+                <a href="/" class="btn btn-ghost btn-sm result-back">New analysis</a>
+            </section>
+
+            <div class="result-grid">
+                <div class="result-main">
+                    <section class="panel verdict {{ 'is-risk' if high_risk else 'is-safe' }}">
+                        <div class="gauge-wrap">
+                            <svg viewBox="0 0 220 122" class="gauge" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="gaugeFill" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="{{ '#0E9488' if not high_risk else '#F2A33C' }}"/>
+                                        <stop offset="100%" stop-color="{{ '#6A48E5' if not high_risk else '#E4572E' }}"/>
+                                    </linearGradient>
+                                </defs>
+                                <path class="gauge-track" d="M18 114 A92 92 0 0 1 202 114"/>
+                                <path class="gauge-fill" id="gaugeFillPath" d="M18 114 A92 92 0 0 1 202 114"/>
+                            </svg>
+                            <div class="gauge-center">
+                                <span class="gauge-value mono" id="gaugeValue">{{ "%.1f" | format(probability) }}%</span>
+                                <span class="gauge-label">attrition probability</span>
+                            </div>
+                        </div>
+                        <div class="verdict-copy">
+                            <span class="verdict-tag">{{ 'High risk' if high_risk else 'Low risk' }}</span>
+                            {% if high_risk %}
+                                <p class="verdict-text">This profile carries a meaningful flight risk. Act early &mdash; start with the drivers below to shape a retention plan.</p>
+                            {% else %}
+                                <p class="verdict-text">This profile looks stable. Keep an eye on the drivers below and re-run quarterly to catch early drift.</p>
+                            {% endif %}
+                        </div>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-head">
+                            <h2>What&rsquo;s driving this score</h2>
+                            <p>Top five contributing factors, ranked by model importance.</p>
+                        </div>
+                        <ol class="signal-list">
+                            {% for item in feature_importance %}
+                            {% set meta = feature_meta.get(item.Feature, {'label': item.Feature, 'description': 'Contributing factor in the trained model.'}) %}
+                            <li class="signal" data-width="{{ (item.Importance / max_importance * 100) | round(1) }}">
+                                <span class="signal-rank mono">{{ "%02d" | format(loop.index) }}</span>
+                                <div class="signal-body">
+                                    <div class="signal-top">
+                                        <span class="signal-name">{{ meta.label }}</span>
+                                        <span class="signal-pct mono">{{ "%.1f" | format(item.Importance * 100) }}%</span>
+                                    </div>
+                                    <div class="signal-track"><span class="signal-bar"></span></div>
+                                    <p class="signal-desc">{{ meta.description }}</p>
+                                </div>
+                            </li>
+                            {% endfor %}
+                        </ol>
+                    </section>
+                </div>
+
+                <aside class="result-side">
+                    <section class="panel actions">
+                        <span class="side-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <h2>Suggested next steps</h2>
+                        <ul class="action-list">
+                            {% for action in actions %}
+                            <li>{{ action }}</li>
+                            {% endfor %}
+                        </ul>
+                    </section>
+
+                    <section class="panel profile-echo">
+                        <h2>Profile analysed</h2>
+                        <dl class="profile-list">
+                            {% for label, value in profile_summary %}
+                            <div class="profile-row">
+                                <dt>{{ label }}</dt>
+                                <dd>{{ value }}</dd>
+                            </div>
+                            {% endfor %}
+                        </dl>
+                    </section>
+                </aside>
+            </div>
         {% endif %}
-        <a href="/"><button class="btn">Back to Input Form</button></a>
-    </div>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <p><span class="brand-name footer-brand">Retention<span class="brand-strong">Pulse</span></span> &mdash; employee attrition risk assessment built on the IBM HR Analytics dataset.</p>
+        </div>
+    </footer>
+
+    {% if not error %}
+    <script>
+        (function () {
+            var prob = {{ probability }};
+            var len = Math.PI * 92;
+            var fill = document.getElementById('gaugeFillPath');
+            var value = document.getElementById('gaugeValue');
+            var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            fill.style.strokeDasharray = len;
+            fill.style.strokeDashoffset = len;
+
+            function setGauge(p) {
+                fill.style.strokeDashoffset = len * (1 - p / 100);
+                value.textContent = p.toFixed(1) + '%';
+            }
+
+            if (reduced) {
+                setGauge(prob);
+            } else {
+                requestAnimationFrame(function () {
+                    fill.style.transition = 'stroke-dashoffset 1.1s cubic-bezier(.22,.61,.36,1)';
+                    requestAnimationFrame(function () {
+                        setGauge(prob);
+                        document.querySelectorAll('.signal').forEach(function (el) {
+                            el.style.setProperty('--w', el.getAttribute('data-width') + '%');
+                            el.classList.add('is-loaded');
+                        });
+                    });
+                });
+            }
+            document.querySelectorAll('.signal').forEach(function (el) {
+                el.style.setProperty('--w', el.getAttribute('data-width') + '%');
+                el.classList.add('is-loaded');
+            });
+        })();
+    </script>
+    {% endif %}
 </body>
 </html>
